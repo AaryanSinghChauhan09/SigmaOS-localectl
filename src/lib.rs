@@ -120,7 +120,10 @@ impl Localectl {
         out.push_str(&format!("LC_ADDRESS={}\n", self.locale.lc_address));
         out.push_str(&format!("LC_COLLATE={}\n", self.locale.lc_collate));
         out.push_str(&format!("LC_CTYPE={}\n", self.locale.lc_ctype));
-        out.push_str(&format!("LC_IDENTIFICATION={}\n", self.locale.lc_identification));
+        out.push_str(&format!(
+            "LC_IDENTIFICATION={}\n",
+            self.locale.lc_identification
+        ));
         out.push_str(&format!("LC_MEASUREMENT={}\n", self.locale.lc_measurement));
         out.push_str(&format!("LC_MESSAGES={}\n", self.locale.lc_messages));
         out.push_str(&format!("LC_MONETARY={}\n", self.locale.lc_monetary));
@@ -148,7 +151,9 @@ impl Localectl {
         let base = std::env::var("XDG_STATE_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|_| {
-                let mut p = std::env::var("HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from("/tmp"));
+                let mut p = std::env::var("HOME")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|_| PathBuf::from("/tmp"));
                 p.push(".local/state");
                 p
             });
@@ -188,7 +193,9 @@ impl Localectl {
 }
 
 impl Default for Localectl {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]
