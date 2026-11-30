@@ -1,1 +1,0 @@
-/home/aaryansinghchauhan/sigmaos-work/SigmaOS-localectl/target/debug/sigmaos-localectl: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-localectl/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-localectl/src/main.rs
