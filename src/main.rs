@@ -51,6 +51,7 @@ fn main() {
                     return Err("usage: sigmaos-localectl set-locale <locale>".into());
                 }
                 localectl.set_locale(&args[1]).map_err(|e| e.to_string())?;
+                save(&localectl)?;
                 println!("set locale to {}", args[1]);
             }
             "set-keymap" => {
@@ -58,6 +59,7 @@ fn main() {
                     return Err("usage: sigmaos-localectl set-keymap <keymap>".into());
                 }
                 localectl.set_keymap(&args[1]).map_err(|e| e.to_string())?;
+                save(&localectl)?;
                 println!("set keymap to {}", args[1]);
             }
             "show-locale" => {
