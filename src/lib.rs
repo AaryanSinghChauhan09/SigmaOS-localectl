@@ -5,6 +5,8 @@
 
 #![forbid(unsafe_code)]
 
+pub mod conf;
+
 use std::fmt;
 use std::path::PathBuf;
 
