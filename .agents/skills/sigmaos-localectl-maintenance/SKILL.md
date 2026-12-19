@@ -1,6 +1,6 @@
 ---
 name: sigmaos-localectl-maintenance
-description: Maintain SigmaOS-localectl (system): Maintain SigmaOS-localectl implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-localectl (system): Maintain SigmaOS-localectl implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-localectl Maintenance & Parity Skill
