@@ -47,5 +47,5 @@ Part of the SigmaOS multi-repository component ecosystem.
 ## See Also
 
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
-- [SigmaOS-locale](https://github.com/AaryanSinghChauhan09/SigmaOS-locale) — locale data
+- [SigmaOS-locale](https://github.com/AaryanSinghChauhan09/SigmaOS-localectl) — locale data
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
