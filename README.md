@@ -1,46 +1,51 @@
 # SigmaOS-localectl
 
-Locale and keyboard configuration for SigmaOS.
+Locale and keyboard configuration for SigmaOS — manages
+`/etc/locale.conf` and `/etc/vconsole.conf` plus a SigmaOS-side state
+file.
 
-## Description
+- **Category:** System
+- **Language:** Rust
+- **Provides:** `sigmaos-localectl`
 
-SigmaOS component for managing system locale, keyboard layout, and console font settings. Provides CLI commands to set locale, keymap, and render configuration files.
+## Model
 
-## Features
+`Localectl` state persists at
+`$XDG_STATE_HOME/sigmaos/localectl.json` (fallback
+`/var/lib/sigmaos/localectl.json`). `conf.rs` handles the real `/etc`
+files: `load_locale_conf`/`load_vconsole_conf` parse them,
+`write_locale_conf`/`write_vconsole_conf` write **atomically**
+(temp + rename), and `render_*` produce the file contents for review.
 
-- Locale configuration (LANG, LANGUAGE, LC_* variables)
-- Keyboard layout configuration (vconsole, X11)
-- Console font configuration
-- Render locale.conf and vconsole.conf snippets
-- JSON persistence at `$XDG_STATE_HOME/sigmaos/localectl.json`
+`set-locale` merges `LANG` into the existing `locale.conf` so unrelated
+`LC_*` settings survive; `set-keymap` updates `vconsole.conf`. Both
+accept `--etc DIR` to target a different root (useful for chroots and
+the installer).
 
-## Usage
+## CLI
 
-```bash
-# Set locale
-sigmaos-localectl set-locale de_DE.UTF-8
-
-# Set keymap
-sigmaos-localectl set-keymap de
-
-# Show current locale
-sigmaos-localectl show-locale
-
-# Show current keymap
-sigmaos-localectl show-keymap
-
-# Render locale.conf
-sigmaos-localectl render-locale-conf
-
-# Render vconsole.conf
-sigmaos-localectl render-vconsole-conf
-
-# Save config
-sigmaos-localectl save
 ```
+sigmaos-localectl set-locale <locale|LANG=locale> [--etc DIR]
+sigmaos-localectl set-keymap <keymap>             [--etc DIR]
+sigmaos-localectl status   [--etc DIR]            # effective locale/keymap
+sigmaos-localectl show-locale / show-keymap
+sigmaos-localectl render-locale-conf / render-vconsole-conf
+sigmaos-localectl save / load / path
+```
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-arch-installer](https://github.com/AaryanSinghChauhan09/SigmaOS-arch-installer)
-- [SigmaOS-keyboard](https://github.com/AaryanSinghChauhan09/SigmaOS-keyboard)
-- [SigmaOS-arch-keyring](https://github.com/AaryanSinghChauhan09/SigmaOS-arch-keyring)
+- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
+- [SigmaOS-locale](https://github.com/AaryanSinghChauhan09/SigmaOS-locale) — locale data
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
