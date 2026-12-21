@@ -4,7 +4,7 @@ Locale and keyboard configuration for SigmaOS
 
 ## Overview
 
-`SigmaOS-localectl` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-localectl` — Locale and keyboard configuration. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
