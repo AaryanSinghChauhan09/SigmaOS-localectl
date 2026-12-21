@@ -1,6 +1,6 @@
 # SigmaOS-localectl Component Wiki
 
-Locale and keyboard configuration for SigmaOS
+Locale and keyboard configuration
 
 ## Overview
 
