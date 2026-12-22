@@ -6,7 +6,7 @@ Locale and keyboard configuration
 
 SigmaOS-localectl is a SigmaOS component. 
 
-**Provides:** (none declared)
+**Provides:** `localectl`, `sigmaos-localectl`
 
 **Depends on:** (none)
 
