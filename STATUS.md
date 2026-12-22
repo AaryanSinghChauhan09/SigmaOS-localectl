@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Locale and keyboard configuration for SigmaOS
+- **Description:** Locale and keyboard configuration
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-localectl` · Version `0.1.0` · Kind `-localectl` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
