@@ -3,7 +3,7 @@ name = "SigmaOS-localectl"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS localectl component - Locale and keyboard configuration"
+description = "Locale and keyboard configuration"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
