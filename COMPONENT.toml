@@ -9,4 +9,4 @@ provides = ["localectl", "sigmaos-localectl"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
