@@ -1,3 +1,4 @@
+[component]
 name = "SigmaOS-localectl"
 description = "Locale and keyboard configuration"
 version = "0.1.0"
